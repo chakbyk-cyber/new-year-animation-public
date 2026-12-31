@@ -22,12 +22,19 @@
   .dot { width: 10px; height: 10px; border-radius: 50%; }
   .title { margin-left: 8px; color: #7a828e; font-size: 12px; }
   .kw { color: #c586c0; } .fn { color: #dcdcaa; } .str { color: #ce9178; } .cmt { color: #6a9955; }
+  .signature {
+    position: absolute; top: 24px; left: 24px;
+    color: rgba(255, 255, 255, 0.82); font-size: clamp(14px, 2vw, 20px);
+    letter-spacing: 2px; text-shadow: 0 0 12px rgba(255, 42, 85, 0.8);
+  }
 </style>
 </head>
 <body>
 
 <canvas id="c"></canvas>
+<div class="signature">Чак бук ❤️</div>
 
+<!-- 👇 МЕНЯЙ СВОЙ ТЕКСТ ПОЗДРАВЛЕНИЯ ЗДЕСЬ 👇 -->
 <div class="code-box">
   <div class="dots">
     <span class="dot" style="background:#ff5f56"></span>
@@ -64,7 +71,11 @@ for (let i = 0; i < total; i++) {
   const tx = (Math.random() * 2 - 1) * maxW;
   const ty = topY + prog * height;
 
-  particles.push({ hx, hy, tx, ty, char: stream[i % stream.length], delay: Math.random() * 0.35 });
+  particles.push({
+    hx, hy, tx, ty,
+    char: stream[i % stream.length],
+    delay: Math.random() * 0.35
+  });
 }
 
 let start = null;
